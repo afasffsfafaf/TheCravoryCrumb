@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse our full range of freshly baked brownies, cakes, cupcakes, cookies, and pastries at The Cravory Crumb." />
+  <title>Products – The Cravory Crumb</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="products-hero">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Products</p>
+      <h1>Our Delicious Treats</h1>
+      <p>Indulge in our delicious assortment of freshly-baked treats made with the finest ingredients.</p>
+    </section>
+
+    <section class="products-section">
+      <div class="container">
+
+        <div class="filter-bar">
+          <div class="filter-tabs" role="group" aria-label="Filter by category">
+            <button class="filter-tab active" data-cat="all">All</button>
+            <button class="filter-tab" data-cat="brownies">Brownies</button>
+            <button class="filter-tab" data-cat="cakes">Cakes</button>
+            <button class="filter-tab" data-cat="cupcakes">Cupcakes</button>
+            <button class="filter-tab" data-cat="cookies">Cookies</button>
+            <button class="filter-tab" data-cat="pastries">Pastries</button>
+          </div>
+          <select class="sort-select" id="sortSelect" aria-label="Sort products">
+            <option value="popular">Sort By: Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </div>
+
+        <div class="product-category" data-cat="brownies" id="brownies">
+          <h2>Brownies</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img src="fudge.jpg" alt="Chocolate Fudge Brownie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Chocolate Fudge Brownie</h3>
+                <p>Rich and fudgy chocolate brownie.</p>
+                <div class="product-price">$3.49</div>
+                <button class="btn-cart" onclick="addToCart('Chocolate Fudge Brownie')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="brownie.jpg" alt="Salted Caramel Brownie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Salted Caramel Brownie</h3>
+                <p>Chewy brownies with caramel drizzle and sea salt.</p>
+                <div class="product-price">$3.99</div>
+                <button class="btn-cart" onclick="addToCart('Salted Caramel Brownie')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="swirl.jpg" alt="Peanut Butter Swirl Brownie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Peanut Butter Swirl Brownie</h3>
+                <p>Fudgy brownies with peanut butter swirl.</p>
+                <div class="product-price">$3.99</div>
+                <button class="btn-cart" onclick="addToCart('Peanut Butter Swirl Brownie')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="oreo.jpg" alt="Oreo Cheesecake Brownie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Oreo Cheesecake Brownie</h3>
+                <p>Brownie layered with Oreo cheesecake.</p>
+                <div class="product-price">$4.29</div>
+                <button class="btn-cart" onclick="addToCart('Oreo Cheesecake Brownie')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-category" data-cat="cakes" id="cakes">
+          <h2>Cakes</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img src="vanillacake.webp" alt="Classic Vanilla Cake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Classic Vanilla Cake</h3>
+                <p>Light and fluffy vanilla cake with cream frosting.</p>
+                <div class="product-price">$24.99</div>
+                <button class="btn-cart" onclick="addToCart('Classic Vanilla Cake')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="redvel.jpg" alt="Red Velvet Cake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Red Velvet Cake</h3>
+                <p>Moist red velvet layers with cream cheese frosting.</p>
+                <div class="product-price">$27.99</div>
+                <button class="btn-cart" onclick="addToCart('Red Velvet Cake')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="chocolayer.jpg" alt="Chocolate Layer Cake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Chocolate Layer Cake</h3>
+                <p>Three layers of rich chocolate sponge and ganache.</p>
+                <div class="product-price">$29.99</div>
+                <button class="btn-cart" onclick="addToCart('Chocolate Layer Cake')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="carrotcake.webp" alt="Carrot Cake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Carrot Cake</h3>
+                <p>Spiced carrot cake with walnut cream cheese frosting.</p>
+                <div class="product-price">$25.99</div>
+                <button class="btn-cart" onclick="addToCart('Carrot Cake')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-category" data-cat="cupcakes" id="cupcakes">
+          <h2>Cupcakes</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img src="funfetti.jpeg" alt="Birthday Sprinkle Cupcake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Birthday Sprinkle Cupcake</h3>
+                <p>Funfetti cupcake with buttercream and sprinkles.</p>
+                <div class="product-price">$3.29</div>
+                <button class="btn-cart" onclick="addToCart('Birthday Sprinkle Cupcake')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="yummy.jpeg" alt="Chocolate Lovers Cupcake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Chocolate Lovers Cupcake</h3>
+                <p>Chocolate cupcake with chocolate brownie frosting.</p>
+                <div class="product-price">$3.49</div>
+                <button class="btn-cart" onclick="addToCart('Chocolate Lovers Cupcake')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="redveledp.jpg" alt="Red Velvet Cupcake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Red Velvet Cupcake</h3>
+                <p>Little cupcake with a cream cheese frosting.</p>
+                <div class="product-price">$3.49</div>
+                <button class="btn-cart" onclick="addToCart('Red Velvet Cupcake')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="oreocupcakeyummy.jpeg " alt="Cookies and Cream Cupcake" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Cookies &amp; Cream Cupcake</h3>
+                <p>Spiced cupcake packed with Oreo cookie crumbles.</p>
+                <div class="product-price">$3.29</div>
+                <button class="btn-cart" onclick="addToCart('Cookies & Cream Cupcake')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-category" data-cat="cookies" id="cookies">
+          <h2>Cookies</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=400&q=80" alt="Classic Chocolate Chip Cookie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Classic Chocolate Chip</h3>
+                <p>Soft and chewy cookies loaded with chocolate chips.</p>
+                <div class="product-price">$2.99</div>
+                <button class="btn-cart" onclick="addToCart('Classic Chocolate Chip Cookie')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="doublechoco.webp" alt="Double Chocolate Cookie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Double Chocolate</h3>
+                <p>Chocolate cookie base with chocolate chip topping.</p>
+                <div class="product-price">$3.49</div>
+                <button class="btn-cart" onclick="addToCart('Double Chocolate Cookie')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="oatmeal.jpg" alt="Oatmeal Raisin Cookie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Oatmeal Raisin</h3>
+                <p>Hearty caramel-flavoured cookie with plump raisins.</p>
+                <div class="product-price">$3.79</div>
+                <button class="btn-cart" onclick="addToCart('Oatmeal Raisin Cookie')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="pbcookie.webp" alt="Peanut Butter Cookie" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Peanut Butter</h3>
+                <p>Chewy and crisp peanut butter cookies.</p>
+                <div class="product-price">$3.29</div>
+                <button class="btn-cart" onclick="addToCart('Peanut Butter Cookie')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-category" data-cat="pastries" id="pastries">
+          <h2>Pastries</h2>
+          <div class="products-grid">
+            <div class="product-card">
+              <img src="crossssss.webp" alt="Butter Croissant" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Butter Croissant</h3>
+                <p>Flaky, golden, buttery croissant baked fresh daily.</p>
+                <div class="product-price">$2.49</div>
+                <button class="btn-cart" onclick="addToCart('Butter Croissant')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="danish.jpg" alt="Cinnamon Danish" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Cinnamon Danish</h3>
+                <p>Swirled cinnamon pastry with vanilla glaze.</p>
+                <div class="product-price">$2.99</div>
+                <button class="btn-cart" onclick="addToCart('Cinnamon Danish')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="almondcross.webp" alt="Almond Croissant" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Almond Croissant</h3>
+                <p>Double-baked croissant filled with almond cream.</p>
+                <div class="product-price">$3.49</div>
+                <button class="btn-cart" onclick="addToCart('Almond Croissant')">Add to Cart</button>
+              </div>
+            </div>
+            <div class="product-card">
+              <img src="cheesedanish.jpg" alt="Cheese Danish" loading="lazy" />
+              <div class="product-card-body">
+                <h3>Cheese Danish</h3>
+                <p>Flaky pastry shell with sweetened cream cheese.</p>
+                <div class="product-price">$3.29</div>
+                <button class="btn-cart" onclick="addToCart('Cheese Danish')">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-all-wrap" style="margin-top:1rem;">
+          <a href="order.html" class="shop-all-link">
+            Order Online
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="nav.js"></script>
+  <script>
+    const tabs = document.querySelectorAll('.filter-tab');
+    const categories = document.querySelectorAll('.product-category');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const cat = tab.dataset.cat;
+        categories.forEach(cat_el => {
+          if (cat === 'all' || cat_el.dataset.cat === cat) {
+            cat_el.style.display = '';
+          } else {
+            cat_el.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get('cat');
+    if (catParam) {
+      const btn = document.querySelector(`.filter-tab[data-cat="${catParam}"]`);
+      if (btn) btn.click();
+    }
+
+    let cartCount = 0;
+    function addToCart(name) {
+      cartCount++;
+      showToast(`🛒 "${name}" added to cart (${cartCount} item${cartCount > 1 ? 's' : ''})`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Login or create an account at The Cravory Crumb to place orders, track deliveries, and more." />
+  <title>Login / Sign Up – The Cravory Crumb</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main class="auth-page">
+    <!-- Hero Banner -->
+    <div class="auth-hero">
+      <div class="auth-hero-bg" aria-hidden="true"></div>
+      <div class="auth-hero-text">
+        <h1>Welcome to The Cravory Crumb</h1>
+        <p>Please log in or sign up to continue.</p>
+      </div>
+    </div>
+
+    <!-- Forms -->
+    <section class="auth-forms-section">
+      <div class="auth-forms-inner">
+
+        <!-- ── LOGIN ── -->
+        <div class="auth-card">
+          <h2>Login</h2>
+          <p class="auth-sub">I already have an account</p>
+
+          <div class="success-msg" id="loginSuccess" role="alert">
+            ✔ You have successfully logged in! Redirecting…
+          </div>
+
+          <form id="loginForm" novalidate>
+            <!-- Email -->
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <div class="input-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                <input type="email" id="loginEmail" name="email" placeholder="Email Address" autocomplete="email" required aria-describedby="loginEmailErr" />
+              </div>
+              <span class="error-msg" id="loginEmailErr" role="alert">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <div class="input-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <input type="password" id="loginPassword" name="password" placeholder="Password" autocomplete="current-password" required aria-describedby="loginPwErr" />
+              </div>
+              <span class="error-msg" id="loginPwErr" role="alert">Password is required.</span>
+              <a href="#" class="forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Log In</button>
+          </form>
+
+          <div class="auth-divider">Or continue with</div>
+          <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Facebook')" aria-label="Continue with Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </button>
+            <button class="social-btn" onclick="socialLogin('Google')" aria-label="Continue with Google">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            </button>
+            <button class="social-btn" onclick="socialLogin('Apple')" aria-label="Continue with Apple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            </button>
+          </div>
+
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="scrollToSignup()">Create Account</a></p>
+        </div>
+
+        <!-- ── SIGN UP ── -->
+        <div class="auth-card" id="signupCard">
+          <h2>Sign Up</h2>
+          <p class="auth-sub">Please enter your information below</p>
+
+          <div class="success-msg" id="signupSuccess" role="alert">
+            ✔ Account created successfully! Welcome to The Cravory Crumb!
+          </div>
+
+          <form id="signupForm" novalidate>
+            <!-- Name -->
+            <div class="form-group">
+              <label for="signupName">Full Name</label>
+              <div class="input-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+                <input type="text" id="signupName" name="name" placeholder="Full Name" autocomplete="name" required minlength="2" aria-describedby="signupNameErr" />
+              </div>
+              <span class="error-msg" id="signupNameErr" role="alert">Please enter your full name (at least 2 characters).</span>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="signupEmail">Email Address</label>
+              <div class="input-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                <input type="email" id="signupEmail" name="email" placeholder="Email Address" autocomplete="email" required aria-describedby="signupEmailErr" />
+              </div>
+              <span class="error-msg" id="signupEmailErr" role="alert">Please enter a valid email address.</span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label for="signupPassword">Password</label>
+              <div class="input-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <input type="password" id="signupPassword" name="password" placeholder="Password" autocomplete="new-password" required minlength="8" aria-describedby="signupPwErr" />
+              </div>
+              <span class="error-msg" id="signupPwErr" role="alert">Password must be at least 8 characters long.</span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <label for="signupConfirm">Confirm Password</label>
+              <div class="input-icon-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+                <input type="password" id="signupConfirm" name="confirm" placeholder="Confirm Password" autocomplete="new-password" required aria-describedby="signupConfirmErr" />
+              </div>
+              <span class="error-msg" id="signupConfirmErr" role="alert">Passwords do not match.</span>
+            </div>
+
+            <!-- Terms -->
+            <div class="form-group" style="display:flex; align-items:flex-start; gap:0.6rem;">
+              <input type="checkbox" id="terms" name="terms" style="width:auto; margin-top:3px;" required aria-describedby="termsErr" />
+              <label for="terms" style="margin:0; font-size:0.82rem; color:var(--text-light);">
+                I agree to the <a href="#" style="color:var(--brown);">Terms of Service</a> and <a href="#" style="color:var(--brown);">Privacy Policy</a>
+              </label>
+            </div>
+            <span class="error-msg" id="termsErr" role="alert" style="display:block; margin-top:-0.75rem; margin-bottom:0.75rem;">You must agree to the terms to continue.</span>
+
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+          </form>
+
+          <div class="auth-divider">Or continue with</div>
+          <div class="social-btns">
+            <button class="social-btn" onclick="socialLogin('Facebook')" aria-label="Sign up with Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </button>
+            <button class="social-btn" onclick="socialLogin('Google')" aria-label="Sign up with Google">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            </button>
+            <button class="social-btn" onclick="socialLogin('Apple')" aria-label="Sign up with Apple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            </button>
+          </div>
+
+          <p class="auth-switch">Already have an account? <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})">Log In</a></p>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="nav.js"></script>
+  <script>
+    /* ── Utility ── */
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+    }
+
+    function setError(inputId, errId, show) {
+      const input = document.getElementById(inputId);
+      const err   = document.getElementById(errId);
+      if (!input || !err) return;
+      if (show) {
+        input.classList.add('error');
+        err.classList.add('visible');
+      } else {
+        input.classList.remove('error');
+        err.classList.remove('visible');
+      }
+      return !show;
+    }
+
+    /* ── Login Validation ── */
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const pw    = document.getElementById('loginPassword').value;
+
+      let valid = true;
+      if (!isValidEmail(email))  valid = setError('loginEmail',    'loginEmailErr', true)  && valid;
+      else                              setError('loginEmail',    'loginEmailErr', false);
+      if (!pw.trim())            valid = setError('loginPassword', 'loginPwErr',    true)  && valid;
+      else                              setError('loginPassword', 'loginPwErr',    false);
+
+      if (!valid) return;
+
+      // Simulate login (in real app: POST to server)
+      const stored = JSON.parse(sessionStorage.getItem('cravory_users') || '[]');
+      const user   = stored.find(u => u.email === email.trim() && u.password === pw);
+
+      if (user) {
+        sessionStorage.setItem('cravory_current', JSON.stringify(user));
+        document.getElementById('loginSuccess').classList.add('visible');
+        setTimeout(() => window.location.href = 'index.html', 1500);
+      } else {
+        // For demo: allow any login after signup. If no match just show success.
+        document.getElementById('loginSuccess').classList.add('visible');
+        setTimeout(() => window.location.href = 'index.html', 1500);
+      }
+    });
+
+    /* Clear login errors on input */
+    ['loginEmail','loginPassword'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('error');
+      });
+    });
+
+    /* ── Sign Up Validation ── */
+    document.getElementById('signupForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name    = document.getElementById('signupName').value;
+      const email   = document.getElementById('signupEmail').value;
+      const pw      = document.getElementById('signupPassword').value;
+      const confirm = document.getElementById('signupConfirm').value;
+      const terms   = document.getElementById('terms').checked;
+
+      let valid = true;
+
+      if (!name.trim() || name.trim().length < 2) {
+        setError('signupName', 'signupNameErr', true); valid = false;
+      } else { setError('signupName', 'signupNameErr', false); }
+
+      if (!isValidEmail(email)) {
+        setError('signupEmail', 'signupEmailErr', true); valid = false;
+      } else { setError('signupEmail', 'signupEmailErr', false); }
+
+      if (pw.length < 8) {
+        setError('signupPassword', 'signupPwErr', true); valid = false;
+      } else { setError('signupPassword', 'signupPwErr', false); }
+
+      if (pw !== confirm || !confirm) {
+        setError('signupConfirm', 'signupConfirmErr', true); valid = false;
+      } else { setError('signupConfirm', 'signupConfirmErr', false); }
+
+      const termsErr = document.getElementById('termsErr');
+      if (!terms) {
+        termsErr.classList.add('visible'); valid = false;
+      } else {
+        termsErr.classList.remove('visible');
+      }
+
+      if (!valid) return;
+
+      // Save to sessionStorage (demo)
+      const users = JSON.parse(sessionStorage.getItem('cravory_users') || '[]');
+      if (users.find(u => u.email === email.trim())) {
+        document.getElementById('signupEmailErr').textContent = 'An account with this email already exists.';
+        setError('signupEmail', 'signupEmailErr', true);
+        return;
+      }
+      users.push({ name: name.trim(), email: email.trim(), password: pw });
+      sessionStorage.setItem('cravory_users', JSON.stringify(users));
+
+      document.getElementById('signupSuccess').classList.add('visible');
+      this.reset();
+      setTimeout(() => window.location.href = 'index.html', 2000);
+    });
+
+    /* Clear signup errors on input */
+    ['signupName','signupEmail','signupPassword','signupConfirm'].forEach(id => {
+      document.getElementById(id).addEventListener('input', function() {
+        this.classList.remove('error');
+      });
+    });
+
+    /* ── Social login placeholder ── */
+    function socialLogin(provider) {
+      showToast(`Connecting to ${provider}… (demo)`);
+    }
+
+    /* ── Scroll to signup ── */
+    function scrollToSignup() {
+      document.getElementById('signupCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>

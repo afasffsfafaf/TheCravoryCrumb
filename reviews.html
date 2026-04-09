@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Read customer reviews for The Cravory Crumb and share your own experience." />
+  <title>Reviews – The Cravory Crumb</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="reviews-hero">
+      <p class="breadcrumb"><a href="index.html">Home</a> / Reviews</p>
+      <h1>What Our Customers Say</h1>
+      <p style="color:var(--text-light); margin-top:0.5rem;">Real reviews from real customers who love The Cravory Crumb.</p>
+      <div style="margin-top:1.2rem; color:#e6a817; font-size:1.4rem;" aria-label="4.9 out of 5 stars">★★★★★ <span style="color:var(--text-mid); font-size:0.9rem; font-family:'Jost',sans-serif;">4.9 / 5 (127 reviews)</span></div>
+    </section>
+
+    <section class="reviews-section">
+      <div class="container">
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- Static reviews -->
+          <div class="review-card">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">"The Cravory Crumb is hands down the best bakery in Trinidad. Their red velvet cupcakes are out of this world — moist, perfectly frosted, and absolutely divine."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">S</div>
+              <div>
+                <div class="reviewer-name">Simone L.</div>
+                <div class="reviewer-date">March 2025</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">"Ordered a custom birthday cake for my daughter and it was absolutely stunning. The team was so helpful and the cake tasted even better than it looked!"</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">D</div>
+              <div>
+                <div class="reviewer-name">Danielle M.</div>
+                <div class="reviewer-date">February 2025</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">"Their salted caramel brownies are genuinely addictive. I've been buying them every week for three months. The online ordering is so easy too!"</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">K</div>
+              <div>
+                <div class="reviewer-name">Kevin R.</div>
+                <div class="reviewer-date">January 2025</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars" aria-label="4 stars">★★★★☆</div>
+            <p class="review-text">"Excellent quality baked goods and very fast delivery. The butter croissants remind me of ones I had in Paris. Highly recommend for any occasion!"</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">A</div>
+              <div>
+                <div class="reviewer-name">Aisha T.</div>
+                <div class="reviewer-date">December 2024</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">"We ordered from The Cravory Crumb for our wedding and they exceeded every expectation. Beautiful presentation, incredible taste, and amazing customer service."</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">J</div>
+              <div>
+                <div class="reviewer-name">Jennifer &amp; Marcus</div>
+                <div class="reviewer-date">November 2024</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars" aria-label="5 stars">★★★★★</div>
+            <p class="review-text">"I tried the Oreo cheesecake brownie on a whim and it completely changed my life. I'm not exaggerating — best thing I've ever eaten from a bakery in TT!"</p>
+            <div class="reviewer">
+              <div class="reviewer-avatar" aria-hidden="true">R</div>
+              <div>
+                <div class="reviewer-name">Ryan B.</div>
+                <div class="reviewer-date">October 2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leave a Review -->
+    <section class="leave-review-section">
+      <div class="leave-review-inner">
+        <div class="section-header">
+          <h2>Leave a Review</h2>
+          <p>We'd love to hear about your experience!</p>
+        </div>
+
+        <div class="success-msg" id="reviewSuccess" role="alert">
+          ✔ Thank you for your review! It means the world to us.
+        </div>
+
+        <form id="reviewForm" style="background:#fff; border:1px solid var(--border); border-radius:4px; padding:2rem;" novalidate>
+          <div class="form-group">
+            <label for="reviewName">Your Name *</label>
+            <input type="text" id="reviewName" name="name" placeholder="Your Name" required aria-describedby="reviewNameErr" />
+            <span class="error-msg" id="reviewNameErr" role="alert">Please enter your name.</span>
+          </div>
+
+          <div class="form-group">
+            <label>Your Rating *</label>
+            <div class="star-rating" id="starRating" role="group" aria-label="Select your rating">
+              <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+            </div>
+            <span class="error-msg" id="ratingErr" role="alert" style="display:none;">Please select a rating.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewText">Your Review *</label>
+            <textarea id="reviewText" name="review" placeholder="Tell us about your experience…" required minlength="15" aria-describedby="reviewTextErr"></textarea>
+            <span class="error-msg" id="reviewTextErr" role="alert">Please write a review (at least 15 characters).</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Submit Review</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="nav.js"></script>
+  <script>
+    // Star rating
+    let selectedRating = 0;
+    const stars = document.querySelectorAll('.star-btn');
+
+    stars.forEach(star => {
+      star.addEventListener('click', function() {
+        selectedRating = parseInt(this.dataset.val);
+        updateStars(selectedRating);
+        document.getElementById('ratingErr').style.display = 'none';
+      });
+      star.addEventListener('mouseenter', function() { updateStars(parseInt(this.dataset.val)); });
+    });
+    document.getElementById('starRating').addEventListener('mouseleave', () => updateStars(selectedRating));
+
+    function updateStars(val) {
+      stars.forEach(s => {
+        s.classList.toggle('active', parseInt(s.dataset.val) <= val);
+      });
+    }
+
+    // Review form submission
+    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name = document.getElementById('reviewName').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+      const ratingErr = document.getElementById('ratingErr');
+
+      if (!name) { document.getElementById('reviewName').classList.add('error'); document.getElementById('reviewNameErr').classList.add('visible'); valid=false; }
+      else { document.getElementById('reviewName').classList.remove('error'); document.getElementById('reviewNameErr').classList.remove('visible'); }
+
+      if (!selectedRating) { ratingErr.style.display='block'; valid=false; }
+
+      if (text.length < 15) { document.getElementById('reviewText').classList.add('error'); document.getElementById('reviewTextErr').classList.add('visible'); valid=false; }
+      else { document.getElementById('reviewText').classList.remove('error'); document.getElementById('reviewTextErr').classList.remove('visible'); }
+
+      if (!valid) return;
+
+      // Add review to grid dynamically
+      const grid = document.getElementById('reviewsGrid');
+      const starStr = '★'.repeat(selectedRating) + '☆'.repeat(5 - selectedRating);
+      const now = new Date().toLocaleDateString('en-GB', { month:'long', year:'numeric' });
+      const initials = name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+
+      const card = document.createElement('div');
+      card.className = 'review-card';
+      card.style.animation = 'none';
+      card.innerHTML = `
+        <div class="review-stars" aria-label="${selectedRating} stars">${starStr}</div>
+        <p class="review-text">"${text}"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar" aria-hidden="true">${initials}</div>
+          <div>
+            <div class="reviewer-name">${name}</div>
+            <div class="reviewer-date">${now}</div>
+          </div>
+        </div>`;
+      grid.prepend(card);
+
+      document.getElementById('reviewSuccess').classList.add('visible');
+      this.reset();
+      selectedRating = 0;
+      updateStars(0);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
